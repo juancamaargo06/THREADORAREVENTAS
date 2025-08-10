@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Módulo de Reventas</title>
+    <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+
+<h2>Módulo de Reventas</h2>
+
+<button id="btn-listar-lotes">Listar Lotes</button>
+<button id="btnMostrarCrearLote">Crear Lote</button>
+<button id="btnEliminarLote" disabled>Eliminar Lote Seleccionado</button>
+
+<div id="formCrearLote" style="display:none;">
+  <h3>Crear Nuevo Lote</h3>
+  <form id="formLote">
+    <input type="text" id="nombreLote" placeholder="Nombre del lote" required /><br />
+    <textarea id="descripcionLote" placeholder="Descripción del lote" required></textarea><br />
+    <input type="number" id="cantidadPiezas" placeholder="Cantidad de piezas" required /><br />
+    <input type="number" id="precioLote" placeholder="Precio del lote" step="0.01" required /><br />
+    <input type="text" id="categoriaLote" placeholder="Categoría" required /><br />
+    <input type="email" id="revendedorEmail" placeholder="Email del revendedor" required /><br />
+    <button type="submit">Crear Lote</button>
+  </form>
+</div>
+
+<table border="1" style="width:100%; margin-top:10px;">
+  <thead>
+    <tr>
+      <th>Seleccionar</th><th>ID</th><th>Nombre</th><th>Descripción</th><th>Cantidad</th><th>Precio</th><th>Categoría</th><th>Estado</th><th>Fecha</th><th>Revendedor</th>
+    </tr>
+  </thead>
+  <tbody id="tablaLotes"></tbody>
+</table>
+
+<script src="./config.js"></script>
+<script src="js/modulos/reventa.js"></script>
+</body>
+</html>

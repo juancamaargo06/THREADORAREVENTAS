@@ -1,0 +1,99 @@
+### Variables de entorno
+@baseUrl = http://localhost:8000
+@userEmail = comprador1@tienda.com
+@adminEmail = admin@tienda.com
+
+### ===== MÓDULO DE USUARIOS =====
+
+### 1. Registrar nuevo usuario
+POST {{baseUrl}}/usuarios/registro
+Content-Type: application/json
+
+{
+    "email": "nuevo@usuario.com",
+    "password": "123456",
+    "nombre": "Nuevo Usuario",
+    "rol": "COMPRADOR",
+    "telefono": "3001234572",
+    "direccion": "Calle Nueva 123, Ciudad"
+}
+
+### 2. Login de usuario
+POST {{baseUrl}}/usuarios/login
+Content-Type: application/json
+
+{
+    "email": "comprador1@tienda.com",
+    "password": "123"
+}
+
+### 3. Obtener todos los usuarios (solo admin)
+GET {{baseUrl}}/usuarios/
+
+### 4. Obtener usuario por email
+GET {{baseUrl}}/usuarios/{{userEmail}}
+
+### 5. Actualizar usuario
+PUT {{baseUrl}}/usuarios/{{userEmail}}
+Content-Type: application/json
+
+{
+    "nombre": "María Compradora Actualizada",
+    "telefono": "3001234569",
+    "direccion": "Nueva Dirección 789, Ciudad"
+}
+
+### 6. Cambiar password
+POST {{baseUrl}}/usuarios/{{userEmail}}/cambiar-password
+Content-Type: application/json
+
+{
+    "password_actual": "123",
+    "password_nuevo": "nuevo123"
+}
+
+### 7. Obtener perfil completo
+GET {{baseUrl}}/usuarios/{{userEmail}}/perfil
+
+### 8. Obtener historial de compras
+GET {{baseUrl}}/usuarios/{{userEmail}}/historial-compras
+
+### 9. Obtener historial de publicaciones
+GET {{baseUrl}}/usuarios/{{userEmail}}/historial-publicaciones
+
+### 10. Eliminar usuario (cambiar estado a INACTIVO)
+DELETE {{baseUrl}}/usuarios/{{userEmail}}
+
+### ===== PRUEBAS DE ERROR =====
+
+### Error: Email ya registrado
+POST {{baseUrl}}/usuarios/registro
+Content-Type: application/json
+
+{
+    "email": "comprador1@tienda.com",
+    "password": "123456",
+    "nombre": "Usuario Duplicado",
+    "rol": "COMPRADOR"
+}
+
+### Error: Login con credenciales incorrectas
+POST {{baseUrl}}/usuarios/login
+Content-Type: application/json
+
+{
+    "email": "comprador1@tienda.com",
+    "password": "password_incorrecto"
+}
+
+### Error: Usuario no encontrado
+GET {{baseUrl}}/usuarios/usuario_inexistente@email.com
+
+### Error: Password actual incorrecto
+POST {{baseUrl}}/usuarios/{{userEmail}}/cambiar-password
+Content-Type: application/json
+
+{
+    "password_actual": "password_incorrecto",
+    "password_nuevo": "nuevo123"
+} 

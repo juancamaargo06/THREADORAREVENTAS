@@ -1,0 +1,14 @@
+2025-06-17 08:37:49,465 - INFO - [Usuario] Se envió alerta al usuario 1221 por su comentario negativo.
+2025-06-17 08:37:49,465 - INFO - [Admin] Atención: Comentario negativo registrado de 1221: '1212'
+2025-08-04 12:09:46,276 - INFO - [Producto] Se registró un nuevo producto: Laptop Gaming - $1299.99
+2025-08-04 12:09:46,276 - INFO - [Admin Producto] Nuevo producto agregado: Laptop Gaming en categoría Electrónicos con precio $1299.99
+2025-08-04 12:32:14,282 - INFO - [Producto] Se registró un nuevo producto: Queso - $12.0
+2025-08-04 12:32:14,283 - INFO - [Admin Producto] Nuevo producto agregado: Queso en categoría lacteos con precio $12.0
+2025-08-04 12:36:27,842 - INFO - [Producto] Se registró un nuevo producto: queso - $25.0
+2025-08-04 12:36:27,843 - INFO - [Admin Producto] Nuevo producto agregado: queso en categoría lacteos con precio $25.0
+2025-08-07 23:45:22,314 - INFO - Notificación: Nuevo usuario registrado - jecamargo@gmail.com
+2025-08-07 23:45:22,315 - INFO - ADMIN: Nuevo usuario registrado - jecamargo@gmail.com - Rol: VENDEDOR
+2025-08-08 00:25:16,920 - INFO - Notificación: Nuevo usuario registrado - admin@administrador.com
+2025-08-08 00:25:16,920 - INFO - ADMIN: Nuevo usuario registrado - admin@administrador.com - Rol: ADMIN
+2025-08-08 00:28:15,595 - INFO - Notificación: Nuevo usuario registrado - revendedor@revendedor.com
+2025-08-08 00:28:15,595 - INFO - ADMIN: Nuevo usuario registrado - revendedor@revendedor.com - Rol: REVENDEDOR

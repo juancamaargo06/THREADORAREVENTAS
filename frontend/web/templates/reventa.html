@@ -1,0 +1,66 @@
+<h2>Sistema de Reventa</h2>
+
+<div id="reventa-lotes" class="sub-seccion">
+    <h3>Lotes Disponibles</h3>
+    <div class="lotes-actions">
+        <button onclick="listarLotes()">Cargar Lotes</button>
+        <button onclick="mostrarCrearLote()">Crear Lote</button>
+    </div>
+    
+    <div id="formCrearLote" style="display:none;">
+        <h4>Crear Nuevo Lote</h4>
+        <form id="formLote">
+            <input type="text" id="nombreLote" placeholder="Nombre del lote" required />
+            <textarea id="descripcionLote" placeholder="Descripción del lote" required></textarea>
+            <input type="number" id="cantidadPiezas" placeholder="Cantidad de piezas" required />
+            <input type="number" id="precioLote" placeholder="Precio del lote" step="0.01" required />
+            <input type="text" id="categoriaLote" placeholder="Categoría" required />
+            <button type="submit">Crear Lote</button>
+            <button type="button" onclick="cancelarCrearLote()">Cancelar</button>
+        </form>
+    </div>
+    
+    <div id="listaLotes"></div>
+</div>
+
+<div id="reventa-inventario" class="sub-seccion">
+    <h3>Mi Inventario</h3>
+    <button onclick="cargarInventario()">Cargar Inventario</button>
+    <div id="tablaInventario"></div>
+</div>
+
+<div id="reventa-pedidos" class="sub-seccion">
+    <h3>Mis Pedidos</h3>
+    <button onclick="cargarPedidos()">Cargar Pedidos</button>
+    <div id="tablaPedidos"></div>
+</div>
+
+<div id="reventa-ventas" class="sub-seccion">
+    <h3>Registro de Ventas</h3>
+    <div class="ventas-actions">
+        <button onclick="cargarVentas()">Cargar Ventas</button>
+        <button onclick="mostrarRegistrarVenta()">Registrar Venta</button>
+    </div>
+    
+    <div id="formRegistrarVenta" style="display:none;">
+        <h4>Registrar Nueva Venta</h4>
+        <form id="formVenta">
+            <select id="loteVenta" required>
+                <option value="">Seleccionar lote</option>
+            </select>
+            <input type="number" id="cantidadVendida" placeholder="Cantidad vendida" required />
+            <input type="number" id="precioUnitario" placeholder="Precio unitario" step="0.01" required />
+            <button type="submit">Registrar Venta</button>
+            <button type="button" onclick="cancelarRegistrarVenta()">Cancelar</button>
+        </form>
+    </div>
+    
+    <div id="tablaVentas"></div>
+</div>
+
+<div id="reventa-estadisticas-reventa" class="sub-seccion">
+    <h3>Mis Estadísticas</h3>
+    <button onclick="cargarEstadisticasReventa()">Cargar Estadísticas</button>
+    <div id="estadisticasReventa"></div>
+</div>
+

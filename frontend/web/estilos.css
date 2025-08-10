@@ -1,0 +1,67 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8f9fa;
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+section {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.acciones {
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 6px 12px;
+    margin-right: 6px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #4a90e2;
+    color: white;
+}
+
+button:hover {
+    background: #357abd;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 6px;
+    text-align: left;
+}
+
+th {
+    background: #f0f0f0;
+}
+
+.form-oculto {
+    display: none;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+input, textarea {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}

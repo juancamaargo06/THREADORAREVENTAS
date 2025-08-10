@@ -1,0 +1,154 @@
+### Variables de entorno
+@baseUrl = http://localhost:8000
+@revendedorEmail = revendedor1@tienda.com
+@loteId = 1
+
+### ===== MÓDULO DE REVENTA =====
+
+### ===== LOTES =====
+
+### 1. Crear nuevo lote
+POST {{baseUrl}}/reventa/lotes
+Content-Type: application/json
+
+{
+    "nombre": "Lote de Sudaderas",
+    "descripcion": "Lote de 75 sudaderas de diferentes colores y tallas",
+    "cantidad_piezas": 75,
+    "precio_lote": 249.99,
+    "categoria": "Ropa",
+    "revendedor_email": "{{revendedorEmail}}"
+}
+
+### 2. Obtener todos los lotes disponibles
+GET {{baseUrl}}/reventa/lotes
+
+### 3. Obtener lote por ID
+GET {{baseUrl}}/reventa/lotes/{{loteId}}
+
+### 4. Actualizar lote
+PUT {{baseUrl}}/reventa/lotes/{{loteId}}
+Content-Type: application/json
+
+{
+    "nombre": "Lote de Camisetas Básicas Actualizado",
+    "descripcion": "Lote actualizado de 100 camisetas básicas de algodón",
+    "cantidad_piezas": 100,
+    "precio_lote": 299.99,
+    "categoria": "Ropa",
+    "estado": "DISPONIBLE"
+}
+
+### 5. Eliminar lote
+DELETE {{baseUrl}}/reventa/lotes/{{loteId}}
+
+### ===== INVENTARIO =====
+
+### 6. Agregar item al inventario
+POST {{baseUrl}}/reventa/inventario
+Content-Type: application/json
+
+{
+    "revendedor_email": "{{revendedorEmail}}",
+    "lote_id": 2,
+    "cantidad_disponible": 30,
+    "precio_venta": 7.99
+}
+
+### 7. Obtener inventario de revendedor
+GET {{baseUrl}}/reventa/inventario/{{revendedorEmail}}
+
+### 8. Actualizar inventario
+PUT {{baseUrl}}/reventa/inventario/1
+Content-Type: application/json
+
+{
+    "revendedor_email": "{{revendedorEmail}}",
+    "cantidad_disponible": 45,
+    "precio_venta": 6.99
+}
+
+### ===== PEDIDOS =====
+
+### 9. Crear nuevo pedido
+POST {{baseUrl}}/reventa/pedidos
+Content-Type: application/json
+
+{
+    "revendedor_email": "{{revendedorEmail}}",
+    "lote_id": 3,
+    "cantidad_solicitada": 20
+}
+
+### 10. Obtener pedidos de revendedor
+GET {{baseUrl}}/reventa/pedidos/{{revendedorEmail}}
+
+### 11. Actualizar estado de pedido
+PUT {{baseUrl}}/reventa/pedidos/1/estado
+Content-Type: application/json
+
+{
+    "nuevo_estado": "APROBADO"
+}
+
+### ===== VENTAS =====
+
+### 12. Registrar nueva venta
+POST {{baseUrl}}/reventa/ventas
+Content-Type: application/json
+
+{
+    "revendedor_email": "{{revendedorEmail}}",
+    "lote_id": 1,
+    "cantidad_vendida": 10,
+    "precio_unitario": 5.99
+}
+
+### 13. Obtener ventas de revendedor
+GET {{baseUrl}}/reventa/ventas/{{revendedorEmail}}
+
+### ===== ESTADÍSTICAS =====
+
+### 14. Obtener estadísticas de revendedor
+GET {{baseUrl}}/reventa/estadisticas/{{revendedorEmail}}
+
+### ===== PRUEBAS DE ERROR =====
+
+### Error: Lote no encontrado
+GET {{baseUrl}}/reventa/lotes/999
+
+### Error: Crear lote sin datos requeridos
+POST {{baseUrl}}/reventa/lotes
+Content-Type: application/json
+
+{
+    "nombre": "Lote Incompleto"
+}
+
+### Error: Actualizar inventario inexistente
+PUT {{baseUrl}}/reventa/inventario/999
+Content-Type: application/json
+
+{
+    "revendedor_email": "{{revendedorEmail}}",
+    "cantidad_disponible": 10,
+    "precio_venta": 5.99
+}
+
+### Error: Estado de pedido no válido
+PUT {{baseUrl}}/reventa/pedidos/1/estado
+Content-Type: application/json
+
+{
+    "nuevo_estado": "ESTADO_INVALIDO"
+}
+
+### Error: Crear pedido con lote inexistente
+POST {{baseUrl}}/reventa/pedidos
+Content-Type: application/json
+
+{
+    "revendedor_email": "{{revendedorEmail}}",
+    "lote_id": 999,
+    "cantidad_solicitada": 10
+} 
